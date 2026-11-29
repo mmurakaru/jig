@@ -9,10 +9,10 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: ocaml/setup-ocaml@v3
+      - uses: actions/checkout@v7.0.1
+      - uses: ocaml/setup-ocaml@v3.9.1
         with:
-          ocaml-compiler: "5.4"
+          ocaml-compiler: "5.5"
           dune-cache: true
       - run: opam install . --deps-only --with-test --with-dev-setup
       - run: opam exec -- dune build
@@ -39,8 +39,8 @@ jobs:
   evals-unit-tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Eval adapter and report tests (no Docker, no model)
         working-directory: evals
         run: uv run pytest --quiet

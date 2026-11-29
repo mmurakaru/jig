@@ -29,14 +29,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 240
     steps:
-      - uses: actions/checkout@v7
-      - uses: ocaml/setup-ocaml@v3
+      - uses: actions/checkout@v7.0.1
+      - uses: ocaml/setup-ocaml@v3.9.1
         with:
-          ocaml-compiler: "5.4"
+          ocaml-compiler: "5.5"
           dune-cache: true
       - run: opam install . --deps-only
       - run: opam exec -- dune build --profile release bin/main.exe
-      - uses: astral-sh/setup-uv@v10.3.0
+      - uses: astral-sh/setup-uv@v10.4.0
       - name: Test the eval code, with a stub harness in Docker
         working-directory: evals
         env:
@@ -59,7 +59,7 @@ jobs:
           uv run --project evals jig-evals "${arguments[@]}" | tee evals/jobs/report.txt
       - name: Keep the job results (they hold prompts and code)
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: eval-jobs
           path: evals/jobs/

@@ -1,0 +1,40 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+
+  - package-ecosystem: "uv"
+    directory: "/evals"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 20
+    cooldown:
+      semver-major-days: 14
+      semver-minor-days: 7
+      semver-patch-days: 3
+    rebase-strategy: "disabled"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/evals/datasets/bugfix/duration-parse/environment"
+      - "/evals/datasets/bugfix/invoice-rounding/environment"
+      - "/evals/datasets/bugfix/pagination-last-page/environment"
+      - "/evals/datasets/bugfix/settings-merge/environment"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 10
+    cooldown:
+      default-days: 7
+    rebase-strategy: "disabled"
+    groups:
+      eval-images:
+        patterns: ["*"]
+        group-by: "dependency-name"

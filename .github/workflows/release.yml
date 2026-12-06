@@ -14,7 +14,7 @@ jobs:
         include:
           - os: macos-latest
             artifact: jig-macos-arm64
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             artifact: jig-linux-x86_64
     runs-on: ${{ matrix.os }}
     steps:
@@ -27,14 +27,19 @@ jobs:
       # Scope the build to the binary: test deps are not installed here.
       - run: opam exec -- dune build --profile release bin/main.exe
       - run: cp _build/default/bin/main.exe ${{ matrix.artifact }}
+      - name: Check that the Linux binary runs in the eval image
+        if: runner.os == 'Linux'
+        run: |
+          docker build --tag jig-release-check evals/datasets/bugfix/duration-parse/environment
+          docker run --rm --volume "$PWD/jig-linux-x86_64:/usr/local/bin/jig:ro" jig-release-check jig --version
       - name: Pack the starter template
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: |
           mkdir -p stage/.jig
           cp -R template/* stage/.jig/
           tar -czf jig-template.tar.gz -C stage .jig
       - name: Pack the harness skill
-        if: matrix.os == 'ubuntu-latest'
+        if: runner.os == 'Linux'
         run: tar -czf jig-skill.tar.gz -C skills jig
       - name: Upload to the release
         env:

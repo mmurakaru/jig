@@ -1,4 +1,5 @@
 import pytest
+from harbor.models.job.config import JobConfig
 
 from jig_evals.eval_suite import build_job_config, parse_suite_arguments
 
@@ -27,9 +28,10 @@ def test_local_binary_and_mechanical_model_reach_the_jig_arm_only(tmp_path):
 
 
 def test_smoke_run_needs_no_model_and_uses_oracle_and_no_op():
-    config = build_job_config(parse_suite_arguments(["--smoke", "--task", "duration-parse"]))
+    config = build_job_config(parse_suite_arguments(["--smoke", "--task", "duration-parse", "--attempts", "2"]))
     assert config["agents"] == [{"name": "oracle"}, {"name": "nop"}]
     assert config["datasets"][0]["task_names"] == ["duration-parse"]
+    assert JobConfig.model_validate(config).n_samples == 2
 
 
 def test_model_is_required_without_smoke():

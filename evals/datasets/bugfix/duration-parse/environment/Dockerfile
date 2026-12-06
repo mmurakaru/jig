@@ -1,5 +1,5 @@
 # The jig release binary is x86-64 and needs glibc 2.38 or newer.
-FROM --platform=linux/amd64 python:3.14.10-slim-trixie
+FROM --platform=linux/amd64 python:3.15.2-slim-trixie
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends git ca-certificates curl \

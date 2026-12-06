@@ -47,7 +47,7 @@ def build_job_config(options: argparse.Namespace) -> dict:
     return {
         "job_name": options.job_name,
         "jobs_dir": str(Path(options.jobs_dir).resolve()),
-        "n_attempts": options.attempts,
+        "n_samples": options.attempts,
         "n_concurrent_trials": options.concurrency,
         "retry": {"max_retries": 0},
         "agents": build_agent_configs(options),

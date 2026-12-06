@@ -3,7 +3,7 @@ name = "jig-evals"
 version = "0.1.0"
 description = "Harbor eval suite for jig workflows"
 requires-python = ">=3.12"
-dependencies = ["harbor==0.27.0"]
+dependencies = ["harbor==0.28.0"]
 
 [project.scripts]
 jig-evals = "jig_evals.eval_suite:main"

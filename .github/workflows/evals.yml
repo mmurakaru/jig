@@ -36,7 +36,7 @@ jobs:
           dune-cache: true
       - run: opam install . --deps-only
       - run: opam exec -- dune build --profile release bin/main.exe
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: Test the eval code, with a stub harness in Docker
         working-directory: evals
         env:

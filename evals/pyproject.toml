@@ -9,7 +9,7 @@ dependencies = ["harbor==0.28.0"]
 jig-evals = "jig_evals.eval_suite:main"
 
 [dependency-groups]
-dev = ["pytest==9.2.0", "pyyaml==6.0.4"]
+dev = ["pytest==9.2.0", "pyyaml==6.0.5"]
 
 [build-system]
 requires = ["hatchling==1.33.0"]

@@ -1,7 +1,7 @@
 # jig evals
 
 The evals measure whether a jig workflow solves real tasks, and at what cost.
-They run under [Harbor](https://github.com/harbor-framework/harbor) (pinned to `harbor==0.24.0`), outside the jig binary.
+They run under [Harbor](https://github.com/harbor-framework/harbor) (pinned to `harbor==0.29.0`), outside the jig binary.
 
 Each trial is one agent on one task in its own Docker container.
 A task is a tiny repository with one seeded bug, a hidden test, and a reference fix.
